@@ -1,3 +1,27 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+# Godot 4+ specifične datoteke i cache
+.godot/
+*.tmp
+
+# Godot-dotnet / C# (za svaki slučaj ako ikad dodaš C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Exportovi i buildovi (ako kreiraš folder za izvoz igre)
+builds/
+export/
+*.exe
+*.pck
+*.apk
+*.aab
+*.dmg
+*.zip
+
+# Sistemske i IDE datoteke
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

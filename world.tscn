@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://do7vv1tdprub3"]
+
+[ext_resource type="Script" uid="uid://dc8ryx0orgagi" path="res://path_3d.gd" id="1_fj7yv"]
+[ext_resource type="Script" uid="uid://dquawpmxvfjjy" path="res://path_follow_3d.gd" id="2_tlwt5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8sv88"]
+
+[sub_resource type="Sky" id="Sky_bdnia"]
+sky_material = SubResource("ProceduralSkyMaterial_8sv88")
+
+[sub_resource type="Environment" id="Environment_yvtt4"]
+background_mode = 2
+sky = SubResource("Sky_bdnia")
+ambient_light_color = Color(0.36961266, 0.25491548, 0.89245737, 1)
+reflected_light_source = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yvtt4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdnia"]
+albedo_color = Color(0.35236335, 0.50721467, 0.29058808, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yvtt4"]
+material = SubResource("StandardMaterial3D_bdnia")
+size = Vector2(12000, 12000)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_yvtt4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8sv88"]
+albedo_color = Color(0.23248088, 0.23248094, 0.2324808, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bdnia"]
+material = SubResource("StandardMaterial3D_8sv88")
+size = Vector2(8, 5100)
+
+[sub_resource type="Curve3D" id="Curve3D_aqk2v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
+albedo_color = Color(0.8246099, 0.51645064, 0.6842856, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yvtt4"]
+material = SubResource("StandardMaterial3D_036b0")
+size = Vector3(1.8, 1.5, 4.2)
+
+[node name="World" type="Node3D" unique_id=1025862859]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1803214656]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1073433624]
+environment = SubResource("Environment_yvtt4")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=916242092]
+physics_material_override = SubResource("PhysicsMaterial_yvtt4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1193707878]
+mesh = SubResource("PlaneMesh_yvtt4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1902758922]
+shape = SubResource("WorldBoundaryShape3D_yvtt4")
+
+[node name="cesta" type="MeshInstance3D" parent="." unique_id=1643955276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -2450)
+mesh = SubResource("PlaneMesh_bdnia")
+
+[node name="StartMarker" type="Marker3D" parent="." unique_id=750924627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1984745016]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 5, 10)
+far = 6000.0
+
+[node name="Traffic" type="Node3D" parent="." unique_id=953303239]
+
+[node name="Path3D" type="Path3D" parent="Traffic" unique_id=890527408]
+curve = SubResource("Curve3D_aqk2v")
+script = ExtResource("1_fj7yv")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Traffic/Path3D" unique_id=139116000]
+script = ExtResource("2_tlwt5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Traffic/Path3D/PathFollow3D" unique_id=2027016154]
+mesh = SubResource("BoxMesh_yvtt4")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cyghifui1weq2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yvtt4"]
+size = Vector3(1.8, 1.5, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdnia"]
+albedo_color = Color(0.5404024, 0.6395401, 0.9716771, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yvtt4"]
+size = Vector3(1.8, 1.5, 4.2)
+
+[node name="ParkiraniAuto" type="StaticBody3D" unique_id=1987440003 groups=["prepreke"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2080803468]
+mesh = SubResource("BoxMesh_yvtt4")
+surface_material_override/0 = SubResource("StandardMaterial3D_bdnia")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1057254165]
+shape = SubResource("BoxShape3D_yvtt4")

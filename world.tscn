@@ -66,10 +66,6 @@ mesh = SubResource("PlaneMesh_bdnia")
 [node name="StartMarker" type="Marker3D" parent="." unique_id=750924627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1984745016]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 5, 10)
-far = 6000.0
-
 [node name="Traffic" type="Node3D" parent="." unique_id=953303239]
 
 [node name="Path3D" type="Path3D" parent="Traffic" unique_id=890527408]
@@ -81,6 +77,9 @@ script = ExtResource("2_tlwt5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Traffic/Path3D/PathFollow3D" unique_id=2027016154]
 mesh = SubResource("BoxMesh_yvtt4")
+
+[node name="Camera3D" type="Camera3D" parent="Traffic/Path3D/PathFollow3D" unique_id=477687132]
+transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.1736482, 0, -0.1736482, 0.9848078, 0, 3, 8)
 
 [node name="ParkiraniAuto" parent="." unique_id=1987440003 instance=ExtResource("3_tlwt5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -400)

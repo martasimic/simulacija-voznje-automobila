@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dc8ryx0orgagi" path="res://path_3d.gd" id="1_fj7yv"]
 [ext_resource type="Script" uid="uid://dquawpmxvfjjy" path="res://path_follow_3d.gd" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://cyghifui1weq2" path="res://parkirani_auto.tscn" id="3_tlwt5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8sv88"]
 
@@ -80,3 +81,12 @@ script = ExtResource("2_tlwt5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Traffic/Path3D/PathFollow3D" unique_id=2027016154]
 mesh = SubResource("BoxMesh_yvtt4")
+
+[node name="ParkiraniAuto" parent="." unique_id=1987440003 instance=ExtResource("3_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -400)
+
+[node name="ParkiraniAuto2" parent="." unique_id=894560107 instance=ExtResource("3_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -250)
+
+[node name="ParkiraniAuto3" parent="." unique_id=1991390862 instance=ExtResource("3_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -100)

@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://do7vv1tdprub3"]
 
-[ext_resource type="Script" uid="uid://dc8ryx0orgagi" path="res://path_3d.gd" id="1_fj7yv"]
-[ext_resource type="Script" uid="uid://dquawpmxvfjjy" path="res://path_follow_3d.gd" id="2_tlwt5"]
-[ext_resource type="PackedScene" uid="uid://cyghifui1weq2" path="res://parkirani_auto.tscn" id="3_tlwt5"]
+[ext_resource type="Script" uid="uid://cbk74s18o4vkp" path="res://scenario_manager.gd" id="1_dwbse"]
+[ext_resource type="PackedScene" uid="uid://icbx50175x4o" path="res://Models/GLB format/sedan.glb" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://crlpjgswvkcqu" path="res://Models/GLB format/Textures/colormap_roza.png" id="2_tlwt5"]
+[ext_resource type="Script" uid="uid://dc8ryx0orgagi" path="res://path_3d.gd" id="3_path"]
+[ext_resource type="Script" uid="uid://dquawpmxvfjjy" path="res://path_follow_3d.gd" id="4_follow"]
+[ext_resource type="Script" uid="uid://4o7uwaxt8w7d" path="res://stabla.gd" id="5_stabla"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8sv88"]
 
@@ -33,13 +36,10 @@ albedo_color = Color(0.23248088, 0.23248094, 0.2324808, 1)
 material = SubResource("StandardMaterial3D_8sv88")
 size = Vector2(8, 5100)
 
-[sub_resource type="Curve3D" id="Curve3D_aqk2v"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf6mi"]
+albedo_texture = ExtResource("2_tlwt5")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
-albedo_color = Color(0.8246099, 0.51645064, 0.6842856, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_yvtt4"]
-material = SubResource("StandardMaterial3D_036b0")
+[sub_resource type="BoxShape3D" id="BoxShape3D_parkirani"]
 size = Vector3(1.8, 1.5, 4.2)
 
 [node name="World" type="Node3D" unique_id=1025862859]
@@ -54,6 +54,7 @@ environment = SubResource("Environment_yvtt4")
 physics_material_override = SubResource("PhysicsMaterial_yvtt4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1193707878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.536743e-07, -0.46506596)
 mesh = SubResource("PlaneMesh_yvtt4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1902758922]
@@ -66,26 +67,103 @@ mesh = SubResource("PlaneMesh_bdnia")
 [node name="StartMarker" type="Marker3D" parent="." unique_id=750924627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
-[node name="Traffic" type="Node3D" parent="." unique_id=953303239]
+[node name="Traffic" type="Node3D" parent="." unique_id=899922885]
 
-[node name="Path3D" type="Path3D" parent="Traffic" unique_id=890527408]
-curve = SubResource("Curve3D_aqk2v")
-script = ExtResource("1_fj7yv")
+[node name="Path3D" type="Path3D" parent="Traffic" unique_id=1539199395]
+script = ExtResource("3_path")
 
-[node name="PathFollow3D" type="PathFollow3D" parent="Traffic/Path3D" unique_id=139116000]
-script = ExtResource("2_tlwt5")
+[node name="PathFollow3D" type="PathFollow3D" parent="Traffic/Path3D" unique_id=714474]
+script = ExtResource("4_follow")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Traffic/Path3D/PathFollow3D" unique_id=2027016154]
-mesh = SubResource("BoxMesh_yvtt4")
+[node name="sedan" parent="Traffic/Path3D/PathFollow3D" unique_id=45262219 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.7, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Traffic/Path3D/PathFollow3D" unique_id=477687132]
+[node name="body" parent="Traffic/Path3D/PathFollow3D/sedan" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="Camera3D" type="Camera3D" parent="Traffic/Path3D/PathFollow3D" unique_id=162333148]
 transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.1736482, 0, -0.1736482, 0.9848078, 0, 3, 8)
+current = true
 
-[node name="ParkiraniAuto" parent="." unique_id=1987440003 instance=ExtResource("3_tlwt5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -400)
+[node name="PathFollow3D2" type="PathFollow3D" parent="Traffic/Path3D" unique_id=1115260022]
+progress = 550.0
+script = ExtResource("4_follow")
 
-[node name="ParkiraniAuto2" parent="." unique_id=894560107 instance=ExtResource("3_tlwt5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -250)
+[node name="sedan" parent="Traffic/Path3D/PathFollow3D2" unique_id=2097901503 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.7, 0)
 
-[node name="ParkiraniAuto3" parent="." unique_id=1991390862 instance=ExtResource("3_tlwt5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.75, -100)
+[node name="body" parent="Traffic/Path3D/PathFollow3D2/sedan" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="PathFollow3D3" type="PathFollow3D" parent="Traffic/Path3D" unique_id=717848792]
+progress = 700.0
+script = ExtResource("4_follow")
+
+[node name="sedan" parent="Traffic/Path3D/PathFollow3D3" unique_id=1283691984 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.7, 0)
+
+[node name="body" parent="Traffic/Path3D/PathFollow3D3/sedan" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="PathFollow3D4" type="PathFollow3D" parent="Traffic/Path3D" unique_id=342650479]
+progress = 850.0
+script = ExtResource("4_follow")
+
+[node name="sedan" parent="Traffic/Path3D/PathFollow3D4" unique_id=1505164454 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.7, 0)
+
+[node name="body" parent="Traffic/Path3D/PathFollow3D4/sedan" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="sedan3" parent="." unique_id=306353634 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0.05, -700)
+
+[node name="body" parent="sedan3" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="sedan3" unique_id=1319459749 groups=["prepreke"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sedan3/StaticBody3D" unique_id=58705525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_parkirani")
+
+[node name="sedan2" parent="." unique_id=501074820 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0.05, -1100)
+
+[node name="body" parent="sedan2" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="sedan2" unique_id=242843494 groups=["prepreke"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sedan2/StaticBody3D" unique_id=140257015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_parkirani")
+
+[node name="sedan4" parent="." unique_id=1965785733 instance=ExtResource("1_fj7yv")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0.05, -1800)
+
+[node name="body" parent="sedan4" index="1" unique_id=1792393736]
+material_override = SubResource("StandardMaterial3D_yf6mi")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="sedan4" unique_id=1837916422 groups=["prepreke"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sedan4/StaticBody3D" unique_id=694918655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_parkirani")
+
+[node name="Stabla" type="Node3D" parent="." unique_id=967299464]
+script = ExtResource("5_stabla")
+
+[node name="ScernarioMenager" type="Node" parent="." unique_id=1765577025]
+script = ExtResource("1_dwbse")
+fog_at = 500.0
+slippery_at = 1500.0
+night_at = 2500.0
+
+[editable path="Traffic/Path3D/PathFollow3D/sedan"]
+[editable path="Traffic/Path3D/PathFollow3D2/sedan"]
+[editable path="Traffic/Path3D/PathFollow3D3/sedan"]
+[editable path="Traffic/Path3D/PathFollow3D4/sedan"]
+[editable path="sedan3"]
+[editable path="sedan2"]
+[editable path="sedan4"]
